@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="A3Datastruc.vcxproj" />
+  <Project Path="A3Datastruc.vcxproj" Id="0d52b45d-a4ae-4525-a2ba-ed7f954a8865" />
 </Solution>

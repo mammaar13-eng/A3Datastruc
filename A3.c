@@ -117,6 +117,50 @@ Node* searchLinkedList(char* searchName,
 	return NULL;
 }
 
+void searchForNameTwice(char* searchName,
+	Node* bigList,
+	Node* hashTable[])
+{
+	int listCount;
+	int bucketCount;
+
+	Node* foundList =
+		searchLinkedList(searchName,
+			bigList,
+			&listCount);
+
+	int bucket = hash(searchName);
+
+	Node* foundBucket =
+		searchLinkedList(searchName,
+			hashTable[bucket],
+			&bucketCount);
+
+	if (foundList != NULL)
+	{
+		printf("\n%s found in linked list using %d comparisons\n",
+			searchName,
+			listCount);
+	}
+	else
+	{
+		printf("\n%s not found in linked list\n",
+			searchName);
+	}
+
+	if (foundBucket != NULL)
+	{
+		printf("%s found in hash table bucket using %d comparisons\n",
+			searchName,
+			bucketCount);
+	}
+	else
+	{
+		printf("%s not found in hash table\n",
+			searchName);
+	}
+}
+
 int main()
 {
 	Node* bigList = NULL;
@@ -128,6 +172,20 @@ int main()
 	}
 
 	loadNames("names.txt", &bigList, hashTable);
+	int count;
+
+	Node* found = searchLinkedList("John", bigList, &count);
+
+	if (found != NULL)
+	{
+		printf("Found %s in %d comparisons\n",
+			found->name, count);
+	}
+	else
+	{
+		printf("Name not found\n");
+	}
+
 
 	return 0;
 }
