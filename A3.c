@@ -118,45 +118,49 @@ Node* searchLinkedList(char* searchName,
 
 void searchForNameTwice(char* searchName,
 	Node* bigList,
-	Node* hashTable[])
+	Node* hashTable[],
+	int comparisonCount[2])
 {
-	int listCount;
-	int bucketCount;
+
 
 	Node* foundList =
 		searchLinkedList(searchName,
 			bigList,
-			&listCount);
+			&comparisonCount[0]);
+
 
 	int bucket = hash(searchName);
 
 	Node* foundBucket =
 		searchLinkedList(searchName,
 			hashTable[bucket],
-			&bucketCount);
+			&comparisonCount[1]);
+
 
 	if (foundList != NULL)
 	{
 		printf("\n%s found in linked list using %d comparisons\n",
 			searchName,
-			listCount);
+			comparisonCount[0]);
 	}
 	else
 	{
-		printf("\n%s not found in linked list\n",
-			searchName);
+		printf("\n%s not found in linked list using %d comparisons\n",
+			searchName,
+			comparisonCount[0]);
 	}
 
 	if (foundBucket != NULL)
 	{
 		printf("%s found in hash table bucket using %d comparisons\n",
 			searchName,
-			bucketCount);
+			comparisonCount[1]);
 	}
 	else
 	{
-		printf("%s not found in hash table\n",
-			searchName);
+		printf("%s not found in hash table bucket using %d comparisons\n",
+			searchName,
+			comparisonCount[1]);
 	}
 }
 
@@ -177,6 +181,10 @@ int main()
 {
 	Node* bigList = NULL;
 	Node* hashTable[TABLE_SIZE];
+	int totalSearches = 0;
+	int totalListComparisons = 0;
+	int totalBucketComparisons = 0;
+	int comparisonCount[2];
 
 	for (int i = 0; i < TABLE_SIZE; i++)
 	{
@@ -192,6 +200,11 @@ int main()
 		printf("\nEnter a name to search (or quit): ");
 
 		fgets(searchName, sizeof(searchName), stdin);
+		if (strchr(searchName, '\n') == NULL)
+		{
+			int c;
+			while ((c = getchar()) != '\n' && c != EOF);
+		}
 
 		searchName[strcspn(searchName, "\n")] = '\0';
 
@@ -202,8 +215,26 @@ int main()
 
 		searchForNameTwice(searchName,
 			bigList,
-			hashTable);
+			hashTable,
+			comparisonCount);
+
+		totalSearches++;
+
+		totalListComparisons += comparisonCount[0];
+
+		totalBucketComparisons += comparisonCount[1];
 	}
+	printf("\n\n\n");
+
+	printf("Total searches: %d\n",
+		totalSearches);
+
+	printf("Total linked list comparisons: %d\n",
+		totalListComparisons);
+
+	printf("Total hash table comparisons: %d\n",
+		totalBucketComparisons);
+
 	freeList(bigList);
 
 	for (int i = 0; i < TABLE_SIZE; i++)
