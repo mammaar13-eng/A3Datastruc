@@ -80,7 +80,6 @@ void loadNames(char* fileName, Node** bigList, Node* hashTable[])
 	while (fgets(name, sizeof(name), fp) != NULL)
 	{
 		name[strcspn(name, "\n")] = 0; // Remove newline character
-		printf("Read name: %s\n", name);
 		insertSorted(bigList, name);
 		int bucket = hash(name);
 		insertSorted(&hashTable[bucket], name);
@@ -161,6 +160,19 @@ void searchForNameTwice(char* searchName,
 	}
 }
 
+void freeList(Node* head)
+{
+	Node* temp;
+
+	while (head != NULL)
+	{
+		temp = head;
+		head = head->next;
+
+		free(temp->name);
+		free(temp);
+	}
+}
 int main()
 {
 	Node* bigList = NULL;
@@ -172,20 +184,32 @@ int main()
 	}
 
 	loadNames("names.txt", &bigList, hashTable);
-	int count;
 
-	Node* found = searchLinkedList("John", bigList, &count);
+	char searchName[100];
 
-	if (found != NULL)
+	while (1)
 	{
-		printf("Found %s in %d comparisons\n",
-			found->name, count);
-	}
-	else
-	{
-		printf("Name not found\n");
-	}
+		printf("\nEnter a name to search (or quit): ");
 
+		fgets(searchName, sizeof(searchName), stdin);
+
+		searchName[strcspn(searchName, "\n")] = '\0';
+
+		if (strcmp(searchName, "quit") == 0)
+		{
+			break;
+		}
+
+		searchForNameTwice(searchName,
+			bigList,
+			hashTable);
+	}
+	freeList(bigList);
+
+	for (int i = 0; i < TABLE_SIZE; i++)
+	{
+		freeList(hashTable[i]);
+	}
 
 	return 0;
 }
