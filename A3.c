@@ -79,22 +79,56 @@ void loadNames(char* fileName, Node** bigList, Node* hashTable[])
 
 	while (fgets(name, sizeof(name), fp) != NULL)
 	{
-
+		name[strcspn(name, "\n")] = 0; // Remove newline character
+		printf("Read name: %s\n", name);
+		insertSorted(bigList, name);
+		int bucket = hash(name);
+		insertSorted(&hashTable[bucket], name);
 	}
 
 	fclose(fp);
 }
 
+Node* searchLinkedList(char* searchName,
+	Node* linkedList,
+	int* comparisonCount)
+{
+	*comparisonCount = 0;
+
+	while (linkedList != NULL)
+	{
+		(*comparisonCount)++;
+
+		int result = strcmp(searchName, linkedList->name);
+
+		if (result == 0)
+		{
+			return linkedList;
+		}
+
+		if (result < 0)
+		{
+			return NULL;
+		}
+
+		linkedList = linkedList->next;
+	}
+
+	return NULL;
+}
 
 int main()
 {
-	Node *bigList = NULL;
-	Node *hashTable[TABLE_SIZE];
+	Node* bigList = NULL;
+	Node* hashTable[TABLE_SIZE];
+
 	for (int i = 0; i < TABLE_SIZE; i++)
 	{
 		hashTable[i] = NULL;
 	}
-	printf("Program started\n");
+
+	loadNames("names.txt", &bigList, hashTable);
+
 	return 0;
 }
 
