@@ -1,12 +1,14 @@
+#pragma warning(disable: 4996)
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define TABLE_SIZE 127
 
-struct Node
+typedef struct Node
 {
-	char *name;
+	char* name;
 	struct Node *next;
 } Node;
 
@@ -18,4 +20,21 @@ Node *createNode(char* name)
 		fprintf(stderr, "Memory allocation failed\n");
 		exit(EXIT_FAILURE);
 	}
+	newNode->name = malloc(strlen(name) + 1);
+	if (newNode->name == NULL)
+	{
+		free(newNode);
+		fprintf(stderr, "Memory allocation failed\n");
+		exit(EXIT_FAILURE);
+	}
+	strcpy(newNode->name, name);
+	newNode->next = NULL;
+	return newNode;
+}
+
+
+int main()
+{
+	printf("Program started\n");
+	return 0;
 }
