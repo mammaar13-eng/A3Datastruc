@@ -1,0 +1,21 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define TABLE_SIZE 127
+
+struct Node
+{
+	char *name;
+	struct Node *next;
+} Node;
+
+Node *createNode(char* name)
+{
+	Node *newNode = malloc(sizeof(Node));
+	if (newNode == NULL)
+	{
+		fprintf(stderr, "Memory allocation failed\n");
+		exit(EXIT_FAILURE);
+	}
+}
