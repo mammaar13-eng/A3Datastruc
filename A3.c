@@ -41,6 +41,29 @@ unsigned int hash(char* name)
 	}
 	return sum % TABLE_SIZE;
 }
+void insertSorted(Node** head, char* name)
+{
+	Node* newNode = createNode(name);
+
+	if (*head == NULL ||
+		strcmp(name, (*head)->name) < 0)
+	{
+		newNode->next = *head;
+		*head = newNode;
+		return;
+	}
+
+	Node* current = *head;
+
+	while (current->next != NULL &&
+		strcmp(current->next->name, name) < 0)
+	{
+		current = current->next;
+	}
+
+	newNode->next = current->next;
+	current->next = newNode;
+}
 
 
 int main()
@@ -54,3 +77,4 @@ int main()
 	printf("Program started\n");
 	return 0;
 }
+
