@@ -31,10 +31,26 @@ Node *createNode(char* name)
 	newNode->next = NULL;
 	return newNode;
 }
+unsigned int hash(char* name)
+{
+	unsigned int sum = 0; 
+	while (*name != '\0')
+	{
+		sum += *name;
+		name++;
+	}
+	return sum % TABLE_SIZE;
+}
 
 
 int main()
 {
+	Node *bigList = NULL;
+	Node *hashTable[TABLE_SIZE];
+	for (int i = 0; i < TABLE_SIZE; i++)
+	{
+		hashTable[i] = NULL;
+	}
 	printf("Program started\n");
 	return 0;
 }
