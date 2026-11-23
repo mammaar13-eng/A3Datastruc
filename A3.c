@@ -65,6 +65,26 @@ void insertSorted(Node** head, char* name)
 	current->next = newNode;
 }
 
+void loadNames(char* fileName, Node** bigList, Node* hashTable[])
+{
+	FILE* fp = fopen(fileName, "r");
+
+	if (fp == NULL)
+	{
+		printf("Could not open file.\n");
+		return;
+	}
+
+	char name[100];
+
+	while (fgets(name, sizeof(name), fp) != NULL)
+	{
+
+	}
+
+	fclose(fp);
+}
+
 
 int main()
 {
